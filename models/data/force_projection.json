@@ -1,0 +1,28 @@
+{
+  "coordinate_map": "free79 CA slice: M[j,source_CA(free[j])]=1",
+  "force_map": "constant B[j,a]=1 iff atom a belongs to free residue free[j]; zero otherwise",
+  "mapped_coordinate_count": 79,
+  "atom_count": 33945,
+  "constant_divergence": 0,
+  "BM_transpose_max_error": 0.0,
+  "B_clamp_gradient_max_error": 0.0,
+  "hydrogen_constraint_bonds": 22379,
+  "constrained_angles": 10924,
+  "B_sigma_gradient_identity": "exact: equal B columns on each H bond; zero columns on every constrained angle and fixed CA",
+  "constraint_coefficient_violation_count": 0,
+  "fixed_nodes_excluded_from_labels": [
+    1,
+    2,
+    3,
+    30,
+    31,
+    32,
+    60,
+    61,
+    62
+  ],
+  "thermodynamic_status": "canonical mean-force interpretation NOT established by these driven paths",
+  "label_scope": "qualified empirical instantaneous B F_phys, not an observed PMF force or force on the CA atom",
+  "units": "kJ/mol/nm; real kcal/mol/Angstrom multiplied by41.84",
+  "assumptions": "physical potential as reconstructed in the archived CHARMM/PPPM/CMAP rerun; no claim of identical arithmetic to original accelerator engine"
+}

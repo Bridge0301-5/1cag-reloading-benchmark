@@ -1,0 +1,39 @@
+{
+  "parameters": {
+    "stretch": 25222.394972055263,
+    "bend": 1067.0880841379544,
+    "torsion": 1396.6747976768368,
+    "interchain": 3774.190822142578,
+    "zeta": 96023.62380346697
+  },
+  "structure_gates": {
+    "hard_failure": {
+      "nonfinite_coordinates_energy_force": true,
+      "fixed_error_nm_gt": 1e-12,
+      "min_local_distance_nm_lt": 1e-06,
+      "min_interchain_distance_nm_lt": 0.02,
+      "min_bend_sine_lt": 0.0001,
+      "max_node_displacement_nm_gt": 2.0
+    },
+    "matched_step_review_flags": {
+      "max_CA_RMS_separation_nm_gt": 0.005,
+      "max_L_or_P_difference_nm_gt": 0.005,
+      "max_edge_difference_nm_gt": 0.003,
+      "max_term_length_difference_nm_gt": 0.005,
+      "max_bend_difference_rad_gt": 0.02,
+      "max_torsion_difference_rad_gt": 0.05
+    }
+  },
+  "training_derived_review_limits": {
+    "stretch": 0.2,
+    "bend": 0.6640918568149532,
+    "torsion": 1.7444655444697215,
+    "interchain": 0.8879156315137913,
+    "CA_RMS_max_nm": 0.6407074922446765,
+    "central_edge_fraction_max": 0.2825055557747981,
+    "last_minus_first_CA_RMS_bin_nm": 0.4777929126129894
+  },
+  "spring_kJ_mol_nm2": 4184,
+  "load_rate_nm_ps": 0.001,
+  "eta": 0.05
+}

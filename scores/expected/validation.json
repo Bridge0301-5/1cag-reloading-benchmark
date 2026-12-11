@@ -1,0 +1,34 @@
+{
+  "tiny_percent_rmse_reductions_after_spreading_labels": {
+    "metric_order": [
+      "static_force_MSE",
+      "branchwise_central_RMSE",
+      "central_history_contrast_RMSE",
+      "endpoint_history_contrast_RMSE"
+    ],
+    "by_frame_budget": {
+      "16": [
+        1.155511790179653,
+        1.1340009126161066,
+        3.6268025853178343,
+        -0.3082265499860348
+      ],
+      "48": [
+        1.8881971924676777,
+        8.607945572697485,
+        4.157125842260734,
+        2.338927977686567
+      ]
+    }
+  },
+  "P19_first_branch_refit_outcomes": {
+    "stretch": 11,
+    "bend": 8,
+    "coefficient_cap_rejected": 1
+  },
+  "fixed_P19": {
+    "time_ps": 6.049,
+    "nodes": "74-75",
+    "extension_percent": 20.046552473479025
+  }
+}

@@ -1,0 +1,36 @@
+# Recalculate the reloading scores
+
+Run `python recompute.py` from this directory, or invoke the script by its path from another working directory. The only external dependency is NumPy. The script reads the CSV files in `data/` and writes tables to `computed/`. To choose a destination, run `python recompute.py --out my_results`. Values from the reviewed run are in `expected/`. Internal checks validate the 15 reported Table 2 values at the precision in print, the fixed-parameter common-mode share, the 48-frame changes in error and the P19 outcomes. This step takes seconds and propagates no molecular trajectories.
+
+## Observables and references
+
+The H and L labels record each branch's first-stage loading history. Both branches undergo the moving-spring protocol in the scored interval. D is the distance between the N- and C-terminal groups (nine Cα atoms or nodes in each). AB, AC and BC are distances between the arithmetic centers of five central Cα positions per chain. The manuscript topology numbers are A13–17, B43–47 and C73–77. The terminal selections are defined by the reference topology flag fields N_clamp and C_CV. All lengths are in nm. A geometry row contains absolute lengths at its specified time. The program subtracts the corresponding branch's own reloading start for both the predicted and reference trajectories.
+
+* `geometry_cg_and_aa_nm.csv` contains the archived AA reference at integer times, projections of the 20 saved original-stream fixed-parameter CG trajectories, 16 additional fixed-parameter trajectories and 50 completed fold-propagated trajectories. For the CG records, we selected the saved time-zero through 10 ps integer frames by exact time lookup (tolerance 1e-9 ps) and calculated distances from the archived three-dimensional node coordinates. Fold-specific P0 trajectories appear once per held preparation and branch and serve as the common baseline across both sampling designs and budgets. This file contains the reduced observables used for scoring.
+* `geometry_rods_and_aa_nm.csv` preserves the rod archive's AA reference and predictions for all 150 half-ps intervals through 75 ps, plus the starting frame. The three rod labels are diagonal_archive (shared diagonal stiffness), diagonal_free (three independently fitted diagonal stiffnesses) and coupled_spd (the full matrix). Each rod prediction is from the fit that held out its preparation. We preserve each archive's own AA export. The two exports agree to within 1e-7 nm on the 1–10 ps displacement grid.
+* `static_heldout_force.csv` retains the held-out force MSE from the original static scoring records. MSE units are (kJ mol⁻¹ nm⁻¹)². Here these records are inputs to the learning-curve aggregation. Rejected fits are excluded from static model averages. Any diagnostic MSE of a rejected solution does not contribute.
+* `first_trigger.csv` and `forward_status.csv` are the archived stop events and full status list with machine paths removed. For a stretch trigger, initial and terminal lengths are in nm and the extreme is a signed fractional change. For a bend, the angle and signed change are in radians. A coefficient-cap rejection occurs before propagation. Unrun branches have no error score.
+* `upstream_sha256.csv` identifies the archived sources used to curate these files. Source basenames and hashes are given for provenance. The raw source names are not needed to run the scoring script.
+
+## Endpoints in the manuscript
+
+For each preparation, observable and integer time from 1 to 10 ps, define e_H and e_L as predicted minus AA displacement on the respective branch. Table 2 pools the squared values over the applicable branches, edges, times and preparations and takes one square root. The central contrast uses e_L minus e_H, and the endpoint contrast uses the same ordering on D. The hold-start model has zero predicted displacement on each branch. It has the largest central history-contrast RMSE among the models with a complete score (0.04227 nm). Its endpoint contrast RMSE (0.04710 nm) lies below the P0 and Tiny56 errors and above the rod errors. None of the three missing fixed-P19 entries is imputed.
+
+For the fixed Tiny56 decomposition, define u_H and u_L as its central-edge displacement corrections relative to fixed P0 at the same preparation, time, edge and stream. We sum the squares of their half-sums and half-differences before taking the ratio. The five-preparation result uses F0. The two contributions have units of nm². The percentage is reported in `fixed_common_mode.csv` and is independent of the subsequent fold-specific training comparison.
+
+## Repeats and sampling
+
+`fixed_by_stream.csv` gives the three scores per preparation and stream. F0 covers preparations 1–5. R1 and R2 cover 3 and 5. For the three-stream ensemble score we average each model's per-branch displacement at the same preparation, time and edge **before** calculating the RMSE relative to AA. `fixed_score_spread.csv` separately lists the arithmetic mean, sample standard deviation, minimum and maximum of the three individual stream RMSEs. The two aggregation orders measure different quantities. The observed spread describes CG noise sensitivity at the same AA reference. Each preparation has one AA path per reloading history.
+
+`branch_and_contrast_errors.csv` gives each H, L and L−H score separately, including the RMSE and mean signed error of each individual observable and the combined central edges. In that table, the prefix refit identifies fold-specific parameters. The single F0 baseline is reused under all training designs. Neither independent AA-path uncertainty nor a CG repeat variance can be estimated from one realization within a fixed condition.
+
+`retrained_by_fold.csv` and `retrained_pooled.csv` cover the 16- and 48-frame budgets. All forward runs here use F0. Percent reductions in `validation.json` compare training on four preparations with training on one at the same label budget, using 100 × (1 − error_four/error_one). Force error is MSE and displacement errors are RMSE. `matched_static_plot.csv` gives the common support used in the figure. For P19, only folds 1, 2, 4 and 5 are shared by the 16-frame designs. The 48-frame designs share all five. There are no completed dual-branch forward folds for P19. `rod_windows.csv` gives the per-fold and pooled rod results on the short and full windows.
+
+## Expected checks
+
+* Fixed-parameter P0 central branchwise, central contrast and endpoint contrast RMSEs are 0.02810, 0.03625 and 0.04755 nm. Corresponding Tiny56 errors are 0.03078, 0.03927 and 0.04845 nm.
+* Fixed Tiny56 has a common-mode share of 94.28516%.
+* On the two preparations with three streams, the central history-contrast RMSE of the mean response is 0.03375 nm for P0 and 0.03658 nm for Tiny56.
+* For retrained Tiny56 at 48 frames, distributing training frames across preparations lowers held-out force MSE by 1.89%, branchwise RMSE by 8.61% and central contrast RMSE by 4.16% under F0.
+* One of 20 P19 refits exceeded the coefficient cap. The remaining 19 triggered review on their first branch (11 stretch, 8 bend). Separately, fixed-parameter P19 on preparation 1, H reached 6.049 ps when link 74–75 lengthened by 20.05%.
+

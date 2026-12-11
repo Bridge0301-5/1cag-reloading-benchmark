@@ -1,0 +1,101 @@
+preparation,stage,source_file,source_line,text,source_sha256
+1,init,dualclamp_initfix_1ps_r1.log,54,read_dump       step5_npt3b_unconstrained_continuation_300ps_20260905.dump 689500 x y z vx vy vz ix iy iz box yes replace yes format native,46fd1fee0565ba31c739173cf5e84b1748ce29b6d31cf3d935bf0ba090936661
+1,init,dualclamp_initfix_1ps_r1.log,82,group           mobile subtract all fixed_n_ca,46fd1fee0565ba31c739173cf5e84b1748ce29b6d31cf3d935bf0ba090936661
+1,init,dualclamp_initfix_1ps_r1.log,84,group           mobile_pre subtract mobile pulled_c_ca,46fd1fee0565ba31c739173cf5e84b1748ce29b6d31cf3d935bf0ba090936661
+1,init,dualclamp_initfix_1ps_r1.log,100,velocity        fixed_n_ca set 0.0 0.0 0.0,46fd1fee0565ba31c739173cf5e84b1748ce29b6d31cf3d935bf0ba090936661
+1,init,dualclamp_initfix_1ps_r1.log,102,velocity        pulled_c_ca set 0.0 0.0 0.0,46fd1fee0565ba31c739173cf5e84b1748ce29b6d31cf3d935bf0ba090936661
+1,init,dualclamp_initfix_1ps_r1.log,118,velocity        mobile_pre create 300.0 24680 dist gaussian mom yes rot yes temp temp_pre,46fd1fee0565ba31c739173cf5e84b1748ce29b6d31cf3d935bf0ba090936661
+1,init,dualclamp_initfix_1ps_r1.log,185,velocity        mobile_pre scale 300.0 temp temp_pre,46fd1fee0565ba31c739173cf5e84b1748ce29b6d31cf3d935bf0ba090936661
+1,init,dualclamp_initfix_1ps_r1.log,537,write_dump      all custom dualclamp_initfix_1ps_r1_validated_1ps.dump id type x y z vx vy vz ix iy iz modify sort id format float %.17g,46fd1fee0565ba31c739173cf5e84b1748ce29b6d31cf3d935bf0ba090936661
+1,init,dualclamp_initfix_1ps_r1.log,553,Total wall time: 0:05:32,46fd1fee0565ba31c739173cf5e84b1748ce29b6d31cf3d935bf0ba090936661
+1,continuity,dualclamp_continuity_1ps_r1.log,54,read_dump       dualclamp_initfix_1ps_r1_validated_1ps.dump 1000 x y z vx vy vz ix iy iz box yes replace yes format native,1103a2833f5bc608063bb5dd1b063b7cfec45b11c1d854fbb8e4566a85b8bc03
+1,continuity,dualclamp_continuity_1ps_r1.log,80,group           mobile subtract all fixed_n_ca,1103a2833f5bc608063bb5dd1b063b7cfec45b11c1d854fbb8e4566a85b8bc03
+1,continuity,dualclamp_continuity_1ps_r1.log,82,group           mobile_pre subtract mobile pulled_c_ca,1103a2833f5bc608063bb5dd1b063b7cfec45b11c1d854fbb8e4566a85b8bc03
+1,continuity,dualclamp_continuity_1ps_r1.log,93,velocity        fixed_n_ca set 0.0 0.0 0.0,1103a2833f5bc608063bb5dd1b063b7cfec45b11c1d854fbb8e4566a85b8bc03
+1,continuity,dualclamp_continuity_1ps_r1.log,95,velocity        pulled_c_ca set 0.0 0.0 0.0,1103a2833f5bc608063bb5dd1b063b7cfec45b11c1d854fbb8e4566a85b8bc03
+1,continuity,dualclamp_continuity_1ps_r1.log,463,write_dump      all custom dualclamp_continuity_1ps_r1_end_state_1ps.dump id type x y z vx vy vz ix iy iz modify sort id format float %.17g,1103a2833f5bc608063bb5dd1b063b7cfec45b11c1d854fbb8e4566a85b8bc03
+1,continuity,dualclamp_continuity_1ps_r1.log,479,Total wall time: 0:05:23,1103a2833f5bc608063bb5dd1b063b7cfec45b11c1d854fbb8e4566a85b8bc03
+1,preparation_segment1,p0_baseline60_r1_s01.log,60,read_dump       dualclamp_continuity_1ps_r1_end_state_1ps.dump 1000 x y z vx vy vz ix iy iz box yes replace yes format native,8041dd0d7d30188152a5192f348fc85317aee810c88425cae2ff0f2633b77736
+1,preparation_segment1,p0_baseline60_r1_s01.log,88,group           mobile subtract all fixed_n_ca,8041dd0d7d30188152a5192f348fc85317aee810c88425cae2ff0f2633b77736
+1,preparation_segment1,p0_baseline60_r1_s01.log,106,velocity        fixed_n_ca set 0.0 0.0 0.0,8041dd0d7d30188152a5192f348fc85317aee810c88425cae2ff0f2633b77736
+1,preparation_segment1,p0_baseline60_r1_s01.log,26453,Total wall time: 6:31:59,8041dd0d7d30188152a5192f348fc85317aee810c88425cae2ff0f2633b77736
+2,init,pair2_seed97531_init.log,54,read_dump       step5_npt3b_unconstrained_continuation_300ps_20260905.dump 689500 x y z vx vy vz ix iy iz box yes replace yes format native,1be864586ab09abc8a45738a4617468781ef71247c82d45b2369950b2b3e6623
+2,init,pair2_seed97531_init.log,82,group           mobile subtract all fixed_n_ca,1be864586ab09abc8a45738a4617468781ef71247c82d45b2369950b2b3e6623
+2,init,pair2_seed97531_init.log,84,group           mobile_pre subtract mobile pulled_c_ca,1be864586ab09abc8a45738a4617468781ef71247c82d45b2369950b2b3e6623
+2,init,pair2_seed97531_init.log,100,velocity        fixed_n_ca set 0.0 0.0 0.0,1be864586ab09abc8a45738a4617468781ef71247c82d45b2369950b2b3e6623
+2,init,pair2_seed97531_init.log,102,velocity        pulled_c_ca set 0.0 0.0 0.0,1be864586ab09abc8a45738a4617468781ef71247c82d45b2369950b2b3e6623
+2,init,pair2_seed97531_init.log,118,velocity        mobile_pre create 300.0 97531 dist gaussian mom yes rot yes temp temp_pre,1be864586ab09abc8a45738a4617468781ef71247c82d45b2369950b2b3e6623
+2,init,pair2_seed97531_init.log,185,velocity        mobile_pre scale 300.0 temp temp_pre,1be864586ab09abc8a45738a4617468781ef71247c82d45b2369950b2b3e6623
+2,init,pair2_seed97531_init.log,537,write_dump      all custom pair2_seed97531_init_validated_1ps.dump id type x y z vx vy vz ix iy iz modify sort id format float %.17g,1be864586ab09abc8a45738a4617468781ef71247c82d45b2369950b2b3e6623
+2,init,pair2_seed97531_init.log,553,Total wall time: 0:05:22,1be864586ab09abc8a45738a4617468781ef71247c82d45b2369950b2b3e6623
+2,continuity,pair2_seed97531_continuity.log,54,read_dump       pair2_seed97531_init_validated_1ps.dump 1000 x y z vx vy vz ix iy iz box yes replace yes format native,41d022e76451e148d0f976ba6547882dfd3db5f9b1422df448e0ffe9842113be
+2,continuity,pair2_seed97531_continuity.log,80,group           mobile subtract all fixed_n_ca,41d022e76451e148d0f976ba6547882dfd3db5f9b1422df448e0ffe9842113be
+2,continuity,pair2_seed97531_continuity.log,82,group           mobile_pre subtract mobile pulled_c_ca,41d022e76451e148d0f976ba6547882dfd3db5f9b1422df448e0ffe9842113be
+2,continuity,pair2_seed97531_continuity.log,93,velocity        fixed_n_ca set 0.0 0.0 0.0,41d022e76451e148d0f976ba6547882dfd3db5f9b1422df448e0ffe9842113be
+2,continuity,pair2_seed97531_continuity.log,95,velocity        pulled_c_ca set 0.0 0.0 0.0,41d022e76451e148d0f976ba6547882dfd3db5f9b1422df448e0ffe9842113be
+2,continuity,pair2_seed97531_continuity.log,463,write_dump      all custom pair2_seed97531_continuity_end_state_1ps.dump id type x y z vx vy vz ix iy iz modify sort id format float %.17g,41d022e76451e148d0f976ba6547882dfd3db5f9b1422df448e0ffe9842113be
+2,continuity,pair2_seed97531_continuity.log,479,Total wall time: 0:05:17,41d022e76451e148d0f976ba6547882dfd3db5f9b1422df448e0ffe9842113be
+2,preparation_segment1,pair2_seed97531_prep_s01.log,62,read_dump       pair2_seed97531_continuity_end_state_1ps.dump 1000 x y z vx vy vz ix iy iz box yes replace yes format native,69a0165d9a07720760fded7155511e3518a6fa248221390ffd8e34db826be976
+2,preparation_segment1,pair2_seed97531_prep_s01.log,90,group           mobile subtract all fixed_n_ca,69a0165d9a07720760fded7155511e3518a6fa248221390ffd8e34db826be976
+2,preparation_segment1,pair2_seed97531_prep_s01.log,108,velocity        fixed_n_ca set 0.0 0.0 0.0,69a0165d9a07720760fded7155511e3518a6fa248221390ffd8e34db826be976
+2,preparation_segment1,pair2_seed97531_prep_s01.log,26453,Total wall time: 6:28:50,69a0165d9a07720760fded7155511e3518a6fa248221390ffd8e34db826be976
+3,init,pair3_seed864209_init.log,54,read_dump       step5_npt3b_unconstrained_continuation_300ps_20260905.dump 689500 x y z vx vy vz ix iy iz box yes replace yes format native,4aed5eb4d684f812c6fa67977df30d64718f6735237612e61df17742113b295d
+3,init,pair3_seed864209_init.log,82,group           mobile subtract all fixed_n_ca,4aed5eb4d684f812c6fa67977df30d64718f6735237612e61df17742113b295d
+3,init,pair3_seed864209_init.log,84,group           mobile_pre subtract mobile pulled_c_ca,4aed5eb4d684f812c6fa67977df30d64718f6735237612e61df17742113b295d
+3,init,pair3_seed864209_init.log,100,velocity        fixed_n_ca set 0.0 0.0 0.0,4aed5eb4d684f812c6fa67977df30d64718f6735237612e61df17742113b295d
+3,init,pair3_seed864209_init.log,102,velocity        pulled_c_ca set 0.0 0.0 0.0,4aed5eb4d684f812c6fa67977df30d64718f6735237612e61df17742113b295d
+3,init,pair3_seed864209_init.log,118,velocity        mobile_pre create 300.0 864209 dist gaussian mom yes rot yes temp temp_pre,4aed5eb4d684f812c6fa67977df30d64718f6735237612e61df17742113b295d
+3,init,pair3_seed864209_init.log,185,velocity        mobile_pre scale 300.0 temp temp_pre,4aed5eb4d684f812c6fa67977df30d64718f6735237612e61df17742113b295d
+3,init,pair3_seed864209_init.log,537,write_dump      all custom pair3_seed864209_init_validated_1ps.dump id type x y z vx vy vz ix iy iz modify sort id format float %.17g,4aed5eb4d684f812c6fa67977df30d64718f6735237612e61df17742113b295d
+3,init,pair3_seed864209_init.log,553,Total wall time: 0:05:48,4aed5eb4d684f812c6fa67977df30d64718f6735237612e61df17742113b295d
+3,continuity,pair3_seed864209_continuity.log,54,read_dump       pair3_seed864209_init_validated_1ps.dump 1000 x y z vx vy vz ix iy iz box yes replace yes format native,98ea3a95d88bc7a6e21766447aa515daebba9eecf67d9e283b36c45b6aa79b05
+3,continuity,pair3_seed864209_continuity.log,80,group           mobile subtract all fixed_n_ca,98ea3a95d88bc7a6e21766447aa515daebba9eecf67d9e283b36c45b6aa79b05
+3,continuity,pair3_seed864209_continuity.log,82,group           mobile_pre subtract mobile pulled_c_ca,98ea3a95d88bc7a6e21766447aa515daebba9eecf67d9e283b36c45b6aa79b05
+3,continuity,pair3_seed864209_continuity.log,93,velocity        fixed_n_ca set 0.0 0.0 0.0,98ea3a95d88bc7a6e21766447aa515daebba9eecf67d9e283b36c45b6aa79b05
+3,continuity,pair3_seed864209_continuity.log,95,velocity        pulled_c_ca set 0.0 0.0 0.0,98ea3a95d88bc7a6e21766447aa515daebba9eecf67d9e283b36c45b6aa79b05
+3,continuity,pair3_seed864209_continuity.log,463,write_dump      all custom pair3_seed864209_continuity_end_state_1ps.dump id type x y z vx vy vz ix iy iz modify sort id format float %.17g,98ea3a95d88bc7a6e21766447aa515daebba9eecf67d9e283b36c45b6aa79b05
+3,continuity,pair3_seed864209_continuity.log,479,Total wall time: 0:05:17,98ea3a95d88bc7a6e21766447aa515daebba9eecf67d9e283b36c45b6aa79b05
+3,preparation_segment1,pair3_seed864209_prep_s01.log,62,read_dump       pair3_seed864209_continuity_end_state_1ps.dump 1000 x y z vx vy vz ix iy iz box yes replace yes format native,438d51305c8cb0ac8e789e331b7c5aa0bb61c220892cc75f2f7c9aa6d6a265d6
+3,preparation_segment1,pair3_seed864209_prep_s01.log,90,group           mobile subtract all fixed_n_ca,438d51305c8cb0ac8e789e331b7c5aa0bb61c220892cc75f2f7c9aa6d6a265d6
+3,preparation_segment1,pair3_seed864209_prep_s01.log,108,velocity        fixed_n_ca set 0.0 0.0 0.0,438d51305c8cb0ac8e789e331b7c5aa0bb61c220892cc75f2f7c9aa6d6a265d6
+3,preparation_segment1,pair3_seed864209_prep_s01.log,26453,Total wall time: 7:44:16,438d51305c8cb0ac8e789e331b7c5aa0bb61c220892cc75f2f7c9aa6d6a265d6
+4,init,pair4_seed297240833_init.log,54,read_dump       step5_npt3b_unconstrained_continuation_300ps_20260905.dump 689500 x y z vx vy vz ix iy iz box yes replace yes format native,99c68e7b44703a4a9b92eb5a4b123755bc125ae42791542669ab65df9216d53c
+4,init,pair4_seed297240833_init.log,82,group           mobile subtract all fixed_n_ca,99c68e7b44703a4a9b92eb5a4b123755bc125ae42791542669ab65df9216d53c
+4,init,pair4_seed297240833_init.log,84,group           mobile_pre subtract mobile pulled_c_ca,99c68e7b44703a4a9b92eb5a4b123755bc125ae42791542669ab65df9216d53c
+4,init,pair4_seed297240833_init.log,100,velocity        fixed_n_ca set 0.0 0.0 0.0,99c68e7b44703a4a9b92eb5a4b123755bc125ae42791542669ab65df9216d53c
+4,init,pair4_seed297240833_init.log,102,velocity        pulled_c_ca set 0.0 0.0 0.0,99c68e7b44703a4a9b92eb5a4b123755bc125ae42791542669ab65df9216d53c
+4,init,pair4_seed297240833_init.log,118,velocity        mobile_pre create 300.0 297240833 dist gaussian mom yes rot yes temp temp_pre,99c68e7b44703a4a9b92eb5a4b123755bc125ae42791542669ab65df9216d53c
+4,init,pair4_seed297240833_init.log,185,velocity        mobile_pre scale 300.0 temp temp_pre,99c68e7b44703a4a9b92eb5a4b123755bc125ae42791542669ab65df9216d53c
+4,init,pair4_seed297240833_init.log,537,write_dump      all custom pair4_seed297240833_init_validated_1ps.dump id type x y z vx vy vz ix iy iz modify sort id format float %.17g,99c68e7b44703a4a9b92eb5a4b123755bc125ae42791542669ab65df9216d53c
+4,init,pair4_seed297240833_init.log,553,Total wall time: 0:05:49,99c68e7b44703a4a9b92eb5a4b123755bc125ae42791542669ab65df9216d53c
+4,continuity,pair4_seed297240833_continuity.log,54,read_dump       pair4_seed297240833_init_validated_1ps.dump 1000 x y z vx vy vz ix iy iz box yes replace yes format native,3d17724179750dd135f7a725015395ec88119fe1bc5be94112ca1f9af8c3b51a
+4,continuity,pair4_seed297240833_continuity.log,80,group           mobile subtract all fixed_n_ca,3d17724179750dd135f7a725015395ec88119fe1bc5be94112ca1f9af8c3b51a
+4,continuity,pair4_seed297240833_continuity.log,82,group           mobile_pre subtract mobile pulled_c_ca,3d17724179750dd135f7a725015395ec88119fe1bc5be94112ca1f9af8c3b51a
+4,continuity,pair4_seed297240833_continuity.log,93,velocity        fixed_n_ca set 0.0 0.0 0.0,3d17724179750dd135f7a725015395ec88119fe1bc5be94112ca1f9af8c3b51a
+4,continuity,pair4_seed297240833_continuity.log,95,velocity        pulled_c_ca set 0.0 0.0 0.0,3d17724179750dd135f7a725015395ec88119fe1bc5be94112ca1f9af8c3b51a
+4,continuity,pair4_seed297240833_continuity.log,463,write_dump      all custom pair4_seed297240833_continuity_end_state_1ps.dump id type x y z vx vy vz ix iy iz modify sort id format float %.17g,3d17724179750dd135f7a725015395ec88119fe1bc5be94112ca1f9af8c3b51a
+4,continuity,pair4_seed297240833_continuity.log,479,Total wall time: 0:05:45,3d17724179750dd135f7a725015395ec88119fe1bc5be94112ca1f9af8c3b51a
+4,preparation_segment1,pair4_seed297240833_prep_s01.log,62,read_dump       pair4_seed297240833_continuity_end_state_1ps.dump 1000 x y z vx vy vz ix iy iz box yes replace yes format native,0c1de094c836510f716ca6509bff38066a3172d65b6d296eafc92c9a9bbfd894
+4,preparation_segment1,pair4_seed297240833_prep_s01.log,90,group           mobile subtract all fixed_n_ca,0c1de094c836510f716ca6509bff38066a3172d65b6d296eafc92c9a9bbfd894
+4,preparation_segment1,pair4_seed297240833_prep_s01.log,108,velocity        fixed_n_ca set 0.0 0.0 0.0,0c1de094c836510f716ca6509bff38066a3172d65b6d296eafc92c9a9bbfd894
+4,preparation_segment1,pair4_seed297240833_prep_s01.log,26453,Total wall time: 7:45:07,0c1de094c836510f716ca6509bff38066a3172d65b6d296eafc92c9a9bbfd894
+5,init,pair5_seed585921297_init.log,54,read_dump       step5_npt3b_unconstrained_continuation_300ps_20260905.dump 689500 x y z vx vy vz ix iy iz box yes replace yes format native,13e364a8a706205da3ea2decc1296fe2490a425fc1ba29c22812bad7e2896db0
+5,init,pair5_seed585921297_init.log,82,group           mobile subtract all fixed_n_ca,13e364a8a706205da3ea2decc1296fe2490a425fc1ba29c22812bad7e2896db0
+5,init,pair5_seed585921297_init.log,84,group           mobile_pre subtract mobile pulled_c_ca,13e364a8a706205da3ea2decc1296fe2490a425fc1ba29c22812bad7e2896db0
+5,init,pair5_seed585921297_init.log,100,velocity        fixed_n_ca set 0.0 0.0 0.0,13e364a8a706205da3ea2decc1296fe2490a425fc1ba29c22812bad7e2896db0
+5,init,pair5_seed585921297_init.log,102,velocity        pulled_c_ca set 0.0 0.0 0.0,13e364a8a706205da3ea2decc1296fe2490a425fc1ba29c22812bad7e2896db0
+5,init,pair5_seed585921297_init.log,118,velocity        mobile_pre create 300.0 585921297 dist gaussian mom yes rot yes temp temp_pre,13e364a8a706205da3ea2decc1296fe2490a425fc1ba29c22812bad7e2896db0
+5,init,pair5_seed585921297_init.log,185,velocity        mobile_pre scale 300.0 temp temp_pre,13e364a8a706205da3ea2decc1296fe2490a425fc1ba29c22812bad7e2896db0
+5,init,pair5_seed585921297_init.log,537,write_dump      all custom pair5_seed585921297_init_validated_1ps.dump id type x y z vx vy vz ix iy iz modify sort id format float %.17g,13e364a8a706205da3ea2decc1296fe2490a425fc1ba29c22812bad7e2896db0
+5,init,pair5_seed585921297_init.log,553,Total wall time: 0:05:50,13e364a8a706205da3ea2decc1296fe2490a425fc1ba29c22812bad7e2896db0
+5,continuity,pair5_seed585921297_continuity.log,54,read_dump       pair5_seed585921297_init_validated_1ps.dump 1000 x y z vx vy vz ix iy iz box yes replace yes format native,3a000c06904481fab3703275c3b068e0a9181d874fe00729785e28573f9dfb67
+5,continuity,pair5_seed585921297_continuity.log,80,group           mobile subtract all fixed_n_ca,3a000c06904481fab3703275c3b068e0a9181d874fe00729785e28573f9dfb67
+5,continuity,pair5_seed585921297_continuity.log,82,group           mobile_pre subtract mobile pulled_c_ca,3a000c06904481fab3703275c3b068e0a9181d874fe00729785e28573f9dfb67
+5,continuity,pair5_seed585921297_continuity.log,93,velocity        fixed_n_ca set 0.0 0.0 0.0,3a000c06904481fab3703275c3b068e0a9181d874fe00729785e28573f9dfb67
+5,continuity,pair5_seed585921297_continuity.log,95,velocity        pulled_c_ca set 0.0 0.0 0.0,3a000c06904481fab3703275c3b068e0a9181d874fe00729785e28573f9dfb67
+5,continuity,pair5_seed585921297_continuity.log,463,write_dump      all custom pair5_seed585921297_continuity_end_state_1ps.dump id type x y z vx vy vz ix iy iz modify sort id format float %.17g,3a000c06904481fab3703275c3b068e0a9181d874fe00729785e28573f9dfb67
+5,continuity,pair5_seed585921297_continuity.log,479,Total wall time: 0:05:46,3a000c06904481fab3703275c3b068e0a9181d874fe00729785e28573f9dfb67
+5,preparation_segment1,pair5_seed585921297_prep_s01.log,62,read_dump       pair5_seed585921297_continuity_end_state_1ps.dump 1000 x y z vx vy vz ix iy iz box yes replace yes format native,b9c7647ba0733cbae35a73c380f643b3cc49790b3d66dc34babbd06553c7ffbb
+5,preparation_segment1,pair5_seed585921297_prep_s01.log,90,group           mobile subtract all fixed_n_ca,b9c7647ba0733cbae35a73c380f643b3cc49790b3d66dc34babbd06553c7ffbb
+5,preparation_segment1,pair5_seed585921297_prep_s01.log,108,velocity        fixed_n_ca set 0.0 0.0 0.0,b9c7647ba0733cbae35a73c380f643b3cc49790b3d66dc34babbd06553c7ffbb
+5,preparation_segment1,pair5_seed585921297_prep_s01.log,26453,Total wall time: 7:47:22,b9c7647ba0733cbae35a73c380f643b3cc49790b3d66dc34babbd06553c7ffbb

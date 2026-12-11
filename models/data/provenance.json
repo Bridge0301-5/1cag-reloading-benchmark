@@ -1,0 +1,54 @@
+{
+  "fixed/P19.npy": {
+    "source_basename": "P19_eta0.05_lambda0.0001.npy",
+    "source_sha256": "180e9763a6b06df52b75f1da42aca5534408fe0a8d1a9854f3f9b9f95a705890"
+  },
+  "fixed/Tiny56.npy": {
+    "source_basename": "weights1000.npy",
+    "source_sha256": "d6dc1ade75b744dc8e7c1b2425c1d0c24cd0275e7a9d7d627a341bd4a8f202b5"
+  },
+  "lambda0_seed240114": {
+    "source_basename": "weights1000.npy",
+    "source_sha256": "111c69ec2bafc0cb478da5e7d5eb27b2ff85a0c16fe3faa9044f44e2f9d186db"
+  },
+  "lambda0_seed240214": {
+    "source_basename": "weights1000.npy",
+    "source_sha256": "3886ece2a415e681b42d99c8dbee948ac0d0b970738c8ab47af0a6c3ca7d9987"
+  },
+  "label_collection_[1, 2, 3]": {
+    "source_basename": "projected_force_labels_pairs123.npz",
+    "source_sha256": "8928f4c0195598959083744628e7a403d0b1368784f65629b6e1fcf5fcce576f"
+  },
+  "label_collection_[4, 5]": {
+    "source_basename": "projected_force_labels_pairs45.npz",
+    "source_sha256": "4e3343b9a28215afb7b4f4fa0496795b704fda2a5dd5cb6e61ba0b38a3009d64"
+  },
+  "P0 equations": {
+    "source_basename": "model.py",
+    "source_sha256": "60b1a130f17fde1e32e883b7e94a3e777b2421b20c534d7a3742849bdde671c3"
+  },
+  "angle_reference_terms.csv": {
+    "source_basename": "angle_reference_terms.csv",
+    "source_sha256": "a10d3cd8eb3b4f14c2d8deb819dc7d8e961a690d6ea3bd611d2d0960104ddf79"
+  },
+  "bond_reference_terms.csv": {
+    "source_basename": "bond_reference_terms.csv",
+    "source_sha256": "a79642c956a05433f67e737f79347f500a177fb39c15e4ecf3a91d6fc717e757"
+  },
+  "dihedral_reference_terms.csv": {
+    "source_basename": "dihedral_reference_terms.csv",
+    "source_sha256": "eac03054c8bdd14a05b62845c9a1af61e66eda59deebcdaa70dbb6813749e920"
+  },
+  "N1_crosslinks": {
+    "source_basename": "N1_interchain_links.csv",
+    "source_sha256": "19a5dd9b42ceaf8ee365fae8a976d097126f4979683584f133170203b19d280b"
+  },
+  "fixed_normalization": {
+    "source_basename": "training_geometry_cache.npz",
+    "source_sha256": "6541e3b4ca6f5fb30ca16ad300f69b7eee59cdf2f33f0027190e591793e710b6"
+  },
+  "rod inputs": {
+    "source_basename": "five_node_inputs.npz",
+    "source_sha256": "695be4d53a246d55a63a8016d444da7e781a1093d3694ff5d441e0983961a50c"
+  }
+}
