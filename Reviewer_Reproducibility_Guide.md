@@ -5,7 +5,7 @@ Guanyu Wu and Xun Wang
 
 ## 1. Choose the archive
 
-Use [Zenodo · 10.5281/zenodo.25591580](https://doi.org/10.5281/zenodo.25591580) to obtain `JCIM_1CAG_Data_and_Software.zip` (78,620,330 bytes). The Supporting Information ZIP has the same SHA-256 digest, `fddfc6a0246270b50c5a0a86572bbefeb52eee8e7dd33ea612029872fa57f485`. Either copy is sufficient. Keep any earlier GitHub downloads in a separate folder.
+Use [Zenodo · 10.5281/zenodo.25591580](https://doi.org/10.5281/zenodo.25591580) to obtain `JCIM_1CAG_Data_and_Software.zip` (78,620,330 bytes). The Supporting Information ZIP has the same SHA-256 digest, `fddfc6a0246270b50c5a0a86572bbefeb52eee8e7dd33ea612029872fa57f485`. Either copy suffices for the benchmark checks below. Keep any earlier GitHub downloads in a separate folder.
 
 Extract into an empty directory, then run the commands below from the folder containing `check_files.py`. Use the requirements file in that folder. We verified the score calculation with Python 3.12 and NumPy 2.3.5. The rod fit also requires SciPy. Plotting dependencies are documented in `figures/README.md`.
 
@@ -52,7 +52,7 @@ The two stochastic models share noise within each branch. Each prediction is ave
 
 - `aa_reload/README.txt` describes the ten binary restarts, Colvars state files, LAMMPS inputs and 0–75 ps distance series. These CSV distances are in angstroms.
 - `aa_representatives/README.md` explains how to reconstruct the observables using `protein.npz`. At 0 ps use `raw0_A` for the end distance and the production frame for the three central edges. Use the production frames for the remaining times. The PDB files are rounded for viewing.
-- `aa_solvent/README.md` describes the water and ion coordinates supplied for two medoids per branch. Complete five-stage solvent trajectories are omitted.
+- `aa_solvent/README.md` describes the water and ion coordinates supplied for two medoids per branch. The [Zenodo record](https://doi.org/10.5281/zenodo.25591580) also provides full-system dumps for every branch in `1CAG_pair1_full_system.zip` through `1CAG_pair5_full_system.zip`. See `README_Trajectories.md` for the time origin and restart conventions.
 - For a new simulation, rebuild the CHARMM36m CMAP table using `THIRD_PARTY.md`. Numerical verification of the deposited scores does not require this step.
 - The MIT License in `LICENSE-CODE.txt` covers the authors’ original Python code in the archive only. See `THIRD_PARTY.md` for sources and terms.
 
@@ -64,3 +64,8 @@ The two stochastic models share noise within each branch. Each prediction is ave
 2590bae88dfb6b4b716bb54fbd79d6dabe0e98ecabb8250db714cfd232a0b2ec  1CAG_Reloading_Reproducibility_Programs.zip
 23fed34a6da673344553719f2c57e7f1b5cb1079713f72dbec386e725b241b1c  1CAG_Atomic_Force_Projection.zip
 ```
+
+
+## Full-system time series
+
+Read `Trajectory_sources.csv` to locate the original files. Filter `Trajectory_frames.csv` by branch and `use_for_unique_timeline = 1`, then sort by numeric step. Each branch has 206 times spanning 0–205 ps. Subtract 130 ps to obtain the reloading time in the paper. The index keeps the incoming file at 75, 125 and 130 ps. For `p3_load`, use the first reloading dump through step 732000 and the continuation starting at 736000. Both raw records at the restart remain available. See `SHA256SUMS.txt` for checksums of all nine other record files.

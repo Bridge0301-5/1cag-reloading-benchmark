@@ -34,11 +34,11 @@ The pooled ordering of P0 and the coupled rod reverses across targets in all ten
 
 ## Archive scope and reuse
 
-The ZIP contains ten all-atom geometry series over 0–75 ps, 110 protein frames over 0–10 ps and 20 representative structures with solvent and ions. It does not include complete five-stage solvent trajectories. To run new all-atom simulations, follow `THIRD_PARTY.md` in the archive to rebuild the CMAP grids from CHARMM36m.
+The ZIP contains ten all-atom geometry series over 0–75 ps, 110 protein frames over 0–10 ps and 20 representative structures with solvent and ions. The [same Zenodo record](https://doi.org/10.5281/zenodo.25591580) provides five separate pair ZIPs containing full-system coordinates with solvent and ions every 1 ps across all five stages, from 0 to 205 ps. See `README_Trajectories.md` for the stage boundaries and the Pair 3 restart. Download `SHA256SUMS.txt` to verify the files. To run new all-atom simulations, follow `THIRD_PARTY.md` in the archive to rebuild the CMAP grids from CHARMM36m.
 
 `LICENSE-CODE.txt` in the ZIP applies the MIT License only to the authors’ original Python code in that archive. Data, simulation inputs, weights, coordinates, figures and third-party materials fall outside this grant.
 
-**SHA-256 of the study archive**
+**SHA-256 of the compact SI ZIP**
 
 ```text
 fddfc6a0246270b50c5a0a86572bbefeb52eee8e7dd33ea612029872fa57f485  JCIM_1CAG_Data_and_Software.zip
